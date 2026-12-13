@@ -11,10 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400&family=Outfit:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root,.prefs [data-theme="0"]{color-scheme:light;--plum:#252930;--ochre:#54545c;--ink:#40102f;--orange:#ff872e;--yellow:#f4d916;--paper:#fffdf8;--text:var(--plum);--soft:var(--ochre);--line:color-mix(in srgb,var(--ink) 24%,var(--paper))}
-[data-theme="1"]{--plum:#172844;--ochre:#355775;--ink:#102b69;--orange:#92ccff;--yellow:#acebe3;--paper:#f5faff}
-[data-theme="2"]{--plum:#182a21;--ochre:#435943;--ink:#064636;--orange:#acd891;--yellow:#f9dc84;--paper:#f8faef}
-[data-theme="3"]{--plum:#31151e;--ochre:#72464a;--ink:#671637;--orange:#ffaaa7;--yellow:#ffd698;--paper:#fff7f5}
-[data-theme="4"]{--plum:#211a39;--ochre:#54456e;--ink:#381679;--orange:#c4aaff;--yellow:#ffc7e7;--paper:#faf7ff}
+[data-theme="1"]{--plum:#1c2033;--ochre:#4b5068;--ink:#2b3a9e;--orange:#f2c413;--yellow:#8fd1c0;--paper:#f9fbfa}
+[data-theme="2"]{--plum:#1f2a1f;--ochre:#4d5a48;--ink:#2e5e3a;--orange:#e7a98b;--yellow:#efe3a1;--paper:#fbfaf3}
+[data-theme="3"]{--plum:#2b1416;--ochre:#6b4446;--ink:#7a1f26;--orange:#c9a0e0;--yellow:#f0b27a;--paper:#fff8f4}
+[data-theme="4"]{--plum:#2a2a2c;--ochre:#5d5a60;--ink:#4b1a33;--orange:#f2b425;--yellow:#c9b8c0;--paper:#fafafa}
 .prefs{display:flex;justify-content:flex-end;align-items:center;margin-top:-22px;gap:12px}
 .prefs div{display:flex}
 .prefs button{border:0;background:none;cursor:pointer;padding:0;width:32px;height:36px;font:500 12px Outfit,sans-serif;color:var(--ink);display:grid;place-items:center}
@@ -76,10 +76,10 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
 <header>  <div class="wrap prefs">
     <div role="group" aria-label="Paleta">
       <button data-theme="0" title="Damasco"></button>
-      <button data-theme="1" title="Azul"></button>
-      <button data-theme="2" title="Mata"></button>
-      <button data-theme="3" title="Rosa"></button>
-      <button data-theme="4" title="Lavanda"></button>
+      <button data-theme="1" title="Ultramar"></button>
+      <button data-theme="2" title="Musgo"></button>
+      <button data-theme="3" title="Carmim"></button>
+      <button data-theme="4" title="Ardósia"></button>
     </div>
     <div role="group" aria-label="Idioma">
       <button lang="pt-BR" aria-label="Português">PT</button>
@@ -146,12 +146,12 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
 <div class="wrap">
   <div class="frame">
     <div class="slides" id="slides" tabindex="0" aria-label="Destaques">
-      <div class="slide" style="background:var(--orange);color:var(--plum)">
+      <div class="slide" style="background:var(--yellow);color:var(--plum)">
 
         <div><small><span data-en="Independent publisher">Editora independente</span></small><h2>Trem Editorial</h2><h3><span data-en="Essays, research and critical thought">Ensaio, pesquisa e pensamento crítico</span></h3><p><span data-en="In Minas Gerais, Brazil, “trem” can mean almost anything. A thing, an idea, a topic. We publish books that help put a name to what’s happening around us.">“Trem”, em Minas, é palavra para quase tudo: coisa, ideia, assunto. Publicamos livros que ajudam a dar nome ao que está acontecendo.</span></p></div>
 
       </div>
-      <div class="slide" style="background:var(--yellow);color:var(--plum)">
+      <div class="slide" style="background:var(--orange);color:var(--plum)">
 
         <div><small><span data-en="Open Access Series">Coleção Acesso Aberto</span></small><h2><span data-en="Read for free">Ler sem pagar</span></h2><h3><span data-en="Free ebooks and print editions on demand">Livros digitais gratuitos, edição impressa sob demanda</span></h3><p><span data-en="Selected titles are available in open access. Get the ebook by email or order a print copy for your bookshelf.">Parte do catálogo sai em acesso aberto: o livro chega por e-mail, e quem quiser pode ter o volume impresso na estante.</span></p></div>
 
@@ -195,7 +195,7 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
   <h2><span data-en="Open access">Acesso aberto</span></h2>
   <p><span data-en="We publish selected titles in open access. Readers receive the ebook by email free of charge and can order a print copy for their bookshelf.">Parte do catálogo é publicada em acesso aberto. O livro digital chega gratuitamente por e-mail, e a edição impressa fica disponível para quem quiser tê-la na estante.</span></p>
   <h2><span data-en="Editorial board">Conselho editorial</span></h2>
-  <p>Prof. Dr. Otavio Morato</p>
+  <p>Prof. Dr. Otavio Morato<br>Prof. Me. Ghiulia Cabral</p>
   <details class="pol">
     <summary><span data-en="Editorial policy">Política editorial</span></summary>
     <h3><span data-en="Scope">Linha editorial</span></h3>
@@ -409,7 +409,7 @@ footer .icons a{width:44px;height:44px;display:grid;place-items:center;color:var
     langs.forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
     copy.forEach(([el,pt])=>el.textContent=en?el.dataset.en:pt);
     labelled.forEach(([el,pt])=>el.setAttribute('aria-label',en?(labels[pt]||pt.replace('Destaque ','Highlight ')):pt));
-    themes.forEach((b,i)=>b.title=en?['Apricot','Blue','Forest','Rose','Lavender'][i]:names[i]);
+    themes.forEach((b,i)=>b.title=en?['Apricot','Ultramarine','Moss','Crimson','Slate'][i]:names[i]);
     document.getElementById('email').placeholder=en?'your email':'seu e-mail';
     if(msg.textContent && document.getElementById('email').validity.valid)notice();else msg.textContent='';
     renderBooks(en);
