@@ -144,8 +144,32 @@ nav a:hover,nav a[aria-current=page]{color:var(--red)}
   <p>Parte do catálogo é publicada em acesso aberto. O livro digital chega gratuitamente por e-mail, e a edição impressa fica disponível para quem quiser tê-la na estante.</p>
   <h2>Conselho editorial</h2>
   <p>Os nomes do conselho editorial serão anunciados em breve. Todos os originais passam por pareceristas antes da publicação.</p>
+  <details class="pol">
+    <summary>Política editorial</summary>
+    <h3>Linha editorial</h3>
+    <p>Publicamos livros de ensaio e de pesquisa nas humanidades, no direito e nos estudos sobre tecnologia e sociedade, além de traduções e obras coletivas. Interessam textos rigorosos, escritos para serem lidos também fora do círculo de especialistas.</p>
+    <h3>Envio de originais</h3>
+    <p>Recebemos originais em fluxo contínuo, pela página <a href="#originais">Originais</a>. Respondemos a todos os envios. Não cobramos taxa de avaliação nem de publicação dos autores.</p>
+    <h3>Avaliação</h3>
+    <p>A editora faz uma primeira leitura para ver se o texto se encaixa na linha editorial. Os originais acadêmicos aprovados nessa etapa seguem para avaliação por pares, em sistema duplo-cego, com ao menos dois pareceristas externos de reconhecida competência na área. O conselho editorial decide com base nos pareceres e pode pedir ajustes antes de aprovar.</p>
+    <h3>Conselho editorial</h3>
+    <p>O conselho reúne pesquisadores de diferentes instituições, com maioria de membros externos à editora. Cabe a ele zelar pela linha editorial, aprovar publicações e indicar pareceristas.</p>
+    <h3>Ética e integridade</h3>
+    <p>Pedimos originalidade e indicação correta das fontes. Plágio, autoplágio não declarado e conflitos de interesse ocultos levam à recusa ou à retirada da obra. O uso de ferramentas de inteligência artificial na escrita deve ser declarado pelos autores.</p>
+    <h3>Direitos e acesso aberto</h3>
+    <p>A relação com os autores é formalizada em contrato de edição. Livros em acesso aberto são publicados sob licença Creative Commons, indicada em cada obra. Cada título recebe ISBN e é enviado ao depósito legal da Biblioteca Nacional.</p>
+  </details>
   <p class="note">Texto provisório, para revisão.</p>
 </div>
+<style>
+.pol{margin-top:34px;border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:14px 0}
+.pol summary{cursor:pointer;font-size:20px;font-weight:500;color:var(--ink);list-style:none}
+.pol summary::-webkit-details-marker{display:none}
+.pol summary::after{content:" ▸";transition:.2s}
+.pol[open] summary::after{content:" ▾"}
+.pol h3{font-size:16px;font-weight:500;margin:22px 0 6px}
+.pol p{margin:0 0 10px}
+</style>
 </section>
 
 <!-- LIVROS -->
