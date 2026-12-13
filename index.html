@@ -4,14 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trem Editorial</title>
-<meta name="claude:search" content="Site institucional de uma editora independente com destaque em carrossel, lançamentos com títulos bem-humorados, coleções, loja, novidades e envio de originais. Visual limpo em branco, letreiro vermelho arredondado, tipografia geométrica fina e capas em cores chapadas. Lembra sites de pequenas editoras de ensaio e acesso aberto.">
 <meta name="description" content="Trem Editorial: editora independente de ensaios e pensamento crítico, com livros em acesso aberto.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400&family=Outfit:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--plum:#24121c;--ochre:#684924;--ink:#0f0a52;--orange:#ff862b;--text:var(--plum);--soft:var(--ochre);--line:#d6c5b3;--paper:#fffaf2}
+:root,.prefs [data-theme="0"]{color-scheme:light;--plum:#252930;--ochre:#54545c;--ink:#40102f;--orange:#ff872e;--yellow:#f4d916;--paper:#fffdf8;--text:var(--plum);--soft:var(--ochre);--line:color-mix(in srgb,var(--ink) 24%,var(--paper))}
+[data-theme="1"]{--plum:#172844;--ochre:#355775;--ink:#102b69;--orange:#92ccff;--yellow:#acebe3;--paper:#f5faff}
+[data-theme="2"]{--plum:#182a21;--ochre:#435943;--ink:#064636;--orange:#acd891;--yellow:#f9dc84;--paper:#f8faef}
+[data-theme="3"]{--plum:#31151e;--ochre:#72464a;--ink:#671637;--orange:#ffaaa7;--yellow:#ffd698;--paper:#fff7f5}
+[data-theme="4"]{--plum:#211a39;--ochre:#54456e;--ink:#381679;--orange:#c4aaff;--yellow:#ffc7e7;--paper:#faf7ff}
+.prefs{display:flex;justify-content:flex-end;align-items:center;margin-top:-22px;gap:12px}
+.prefs div{display:flex}
+.prefs button{border:0;background:none;cursor:pointer;padding:0;width:32px;height:36px;font:500 12px Outfit,sans-serif;color:var(--ink);display:grid;place-items:center}
+.prefs [lang][aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.prefs [data-theme]{width:28px}
+.prefs [data-theme]:before{content:"";width:14px;height:14px;background:var(--orange);border:1px solid #0001}
+.prefs [data-theme]:is(:hover,[aria-pressed=true]):before{outline:1px solid currentColor;outline-offset:2px}
+.prefs div+div{border-left:1px solid var(--line);padding-left:8px}
+@media(min-width:850px){.prefs{height:0;position:relative;top:20px;margin-top:0}}
+.book:nth-child(1) .cover{background:var(--orange);color:var(--plum)}
+.book:nth-child(2) .cover{background:var(--ink);color:var(--paper)}
+.book:nth-child(3) .cover{background:var(--yellow);color:var(--plum)}
+.book:nth-child(4) .cover{background:var(--plum);color:var(--paper)}
+footer details{margin:12px auto;max-width:580px;padding:0 20px;font-size:15px}
+footer summary{cursor:pointer;color:var(--ink);font-size:13px}
+footer p{text-align:left}
+body .arrow:focus-visible,body .dots button:focus-visible{outline-color:var(--controls)}
+body .text{overflow-wrap:anywhere}
+@media(max-width:540px){
+body nav ul{gap:0 clamp(5px,2vw,12px);justify-content:center}
+body nav a{font-size:clamp(10px,3vw,13px)}
+body .ig{width:28px}
+body .arrow.prev{left:0}
+body .arrow.next{right:0}
+body .logo{margin:12px auto 14px}
+body .frame{margin-top:12px}
+}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--text);font:300 16px/1.65 Outfit,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{color:var(--ink);font-weight:300;line-height:1.15;margin:0 0 .6em}
@@ -33,7 +64,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 </svg>
 
 <style>
-header{padding:34px 0 10px}
+header{padding:40px 0 10px}
 .logo{display:block;width:min(240px,60vw);margin:0 auto 28px}
 .logo img{filter:url(#trem-ink);display:block;width:100%;height:auto}
 nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:center}
@@ -42,16 +73,29 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
 .ig{display:inline-grid;place-items:center;width:44px;height:44px;color:var(--ink)}
 @media(max-width:700px){nav ul{justify-content:center}nav a{font-size:14px}}
 </style>
-<header>
+<header>  <div class="wrap prefs">
+    <div role="group" aria-label="Paleta">
+      <button data-theme="0" title="Damasco"></button>
+      <button data-theme="1" title="Azul"></button>
+      <button data-theme="2" title="Mata"></button>
+      <button data-theme="3" title="Rosa"></button>
+      <button data-theme="4" title="Lavanda"></button>
+    </div>
+    <div role="group" aria-label="Idioma">
+      <button lang="pt-BR" aria-label="Português">PT</button>
+      <button lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
+
   <a class="logo" href="#inicio" aria-label="Trem Editorial, início"><img src="wordmark.png" alt="trem editorial" width="908" height="352"></a>
   <div class="wrap">
     <nav aria-label="Principal"><ul>
       <li><a href="#inicio">Home</a></li>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#trem-novo">Trem novo</a></li>
-      <li><a href="#loja">Loja</a></li>
+      <li><a href="#sobre"><span data-en="About">Sobre</span></a></li>
+      <li><a href="#trem-novo"><span data-en="New releases">Trem novo</span></a></li>
+      <li><a href="#loja"><span data-en="Shop">Loja</span></a></li>
 
-      <li><a href="#contato">Contato</a></li>
+      <li><a href="#contato"><span data-en="Contact">Contato</span></a></li>
       <li><a class="ig" href="https://www.instagram.com/tremeditorial" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></li>
     </ul></nav>
   </div>
@@ -104,17 +148,17 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
     <div class="slides" id="slides" tabindex="0" aria-label="Destaques">
       <div class="slide" style="background:var(--orange);color:var(--plum)">
 
-        <div><small>Editora independente</small><h2>Trem Editorial</h2><h3>Ensaio, pesquisa e pensamento crítico</h3><p>“Trem”, em Minas, é palavra para quase tudo: coisa, ideia, assunto. Publicamos livros que ajudam a dar nome ao que está acontecendo.</p></div>
+        <div><small><span data-en="Independent publisher">Editora independente</span></small><h2>Trem Editorial</h2><h3><span data-en="Essays, research and critical thought">Ensaio, pesquisa e pensamento crítico</span></h3><p><span data-en="In Minas Gerais, Brazil, “trem” can mean almost anything. A thing, an idea, a topic. We publish books that help put a name to what’s happening around us.">“Trem”, em Minas, é palavra para quase tudo: coisa, ideia, assunto. Publicamos livros que ajudam a dar nome ao que está acontecendo.</span></p></div>
 
       </div>
-      <div class="slide" style="background:var(--ochre)">
+      <div class="slide" style="background:var(--yellow);color:var(--plum)">
 
-        <div><small>Coleção Acesso Aberto</small><h2>Ler sem pagar</h2><h3>Livros digitais gratuitos, edição impressa sob demanda</h3><p>Parte do catálogo sai em acesso aberto: o livro chega por e-mail, e quem quiser pode ter o volume impresso na estante.</p></div>
+        <div><small><span data-en="Open Access Series">Coleção Acesso Aberto</span></small><h2><span data-en="Read for free">Ler sem pagar</span></h2><h3><span data-en="Free ebooks and print editions on demand">Livros digitais gratuitos, edição impressa sob demanda</span></h3><p><span data-en="Selected titles are available in open access. Get the ebook by email or order a print copy for your bookshelf.">Parte do catálogo sai em acesso aberto: o livro chega por e-mail, e quem quiser pode ter o volume impresso na estante.</span></p></div>
 
       </div>
       <div class="slide" style="background:var(--ink)">
 
-        <div><small>Chamada permanente</small><h2>Envie seu original</h2><h3>Ensaios, pesquisas e traduções</h3><p>Recebemos propostas de livros em humanidades, direito e estudos de tecnologia e sociedade.</p></div>
+        <div><small><span data-en="Submissions open year-round">Chamada permanente</span></small><h2><span data-en="Submit a manuscript">Envie seu original</span></h2><h3><span data-en="Essays, research and translations">Ensaios, pesquisas e traduções</span></h3><p><span data-en="We welcome book proposals in the humanities, law, and technology and society studies.">Recebemos propostas de livros em humanidades, direito e estudos de tecnologia e sociedade.</span></p></div>
 
       </div>
     </div>
@@ -124,13 +168,13 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
   </div>
 
   <div class="sec">
-    <h2 class="t">Últimos Lançamentos</h2>
+    <h2 class="t"><span data-en="Latest releases">Últimos Lançamentos</span></h2>
     <div class="books" id="home-books"></div>
-    <p class="note">Catálogo de brincadeira, até a entrada dos livros de verdade.</p>
+    <p class="note"><span data-en="A playful sample catalogue while we get our first books ready.">Catálogo de brincadeira, até a entrada dos livros de verdade.</span></p>
   </div>
 
   <div class="sec">
-    <h2 class="t">Coleções</h2>
+    <h2 class="t"><span data-en="Series">Coleções</span></h2>
     <div class="cols" id="home-cols"></div>
   </div>
 </div>
@@ -145,34 +189,30 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
 .text b{font-weight:500;color:var(--ink)}
 </style>
 <div class="text">
-  <h1>Sobre</h1>
-  <p>“Trem”, em Minas, é palavra para quase tudo: coisa, ideia, assunto, aquilo que ainda não tem nome. A Trem Editorial nasce desse jeito de chamar as coisas: uma editora independente para livros que ajudam a dar nome ao que está acontecendo.</p>
-  <p>Publicamos ensaios, pesquisas e traduções nas humanidades, no direito e nos estudos sobre tecnologia e sociedade. Cada livro passa por avaliação editorial e por um cuidado gráfico que leva o leitor em conta: boa tipografia, bom papel, bom arquivo digital.</p>
-  <h2>Acesso aberto</h2>
-  <p>Parte do catálogo é publicada em acesso aberto. O livro digital chega gratuitamente por e-mail, e a edição impressa fica disponível para quem quiser tê-la na estante.</p>
-  <h2>Conselho editorial</h2>
-  <p>Os nomes do conselho editorial serão anunciados em breve. Todos os originais passam por pareceristas antes da publicação.</p>
+  <h1><span data-en="About">Sobre</span></h1>
+  <p><span data-en="In Minas Gerais, Brazil, “trem” can mean almost anything. A thing, an idea, a topic, even something we have yet to name. This local turn of phrase inspired Trem Editorial, an independent publisher of books that help us put a name to what’s happening around us.">“Trem”, em Minas, é palavra para quase tudo: coisa, ideia, assunto, aquilo que ainda não tem nome. A Trem Editorial nasce desse jeito de chamar as coisas: uma editora independente para livros que ajudam a dar nome ao que está acontecendo.</span></p>
+  <p><span data-en="We publish essays, research and translations in the humanities, law, and technology and society studies. We review each manuscript and design each book with readers in mind, from the typeface and paper to the digital edition.">Publicamos ensaios, pesquisas e traduções nas humanidades, no direito e nos estudos sobre tecnologia e sociedade. Cada livro passa por avaliação editorial e por um cuidado gráfico que leva o leitor em conta: boa tipografia, bom papel, bom arquivo digital.</span></p>
+  <h2><span data-en="Open access">Acesso aberto</span></h2>
+  <p><span data-en="We publish selected titles in open access. Readers receive the ebook by email free of charge and can order a print copy for their bookshelf.">Parte do catálogo é publicada em acesso aberto. O livro digital chega gratuitamente por e-mail, e a edição impressa fica disponível para quem quiser tê-la na estante.</span></p>
+  <h2><span data-en="Editorial board">Conselho editorial</span></h2>
+  <p>Prof. Dr. Otavio Morato</p>
   <details class="pol">
-    <summary>Política editorial</summary>
-    <h3>Linha editorial</h3>
-    <p>Publicamos livros de ensaio e de pesquisa nas humanidades, no direito e nos estudos sobre tecnologia e sociedade, além de traduções e obras coletivas. Interessam textos rigorosos, escritos para serem lidos também fora do círculo de especialistas.</p>
-    <h3>Envio de originais</h3>
-    <p>Recebemos originais em fluxo contínuo, pela página <a href="#contato">Contato</a>. Respondemos a todos os envios. Não cobramos taxa de avaliação nem de publicação dos autores.</p>
-    <h3>Avaliação</h3>
-    <p>A editora faz uma primeira leitura para ver se o texto se encaixa na linha editorial. Os originais acadêmicos aprovados nessa etapa seguem para avaliação por pares, em sistema duplo-cego, com ao menos dois pareceristas externos de reconhecida competência na área. O conselho editorial decide com base nos pareceres e pode pedir ajustes antes de aprovar.</p>
-    <h3>Conselho editorial</h3>
-    <p>O conselho reúne pesquisadores de diferentes instituições, com maioria de membros externos à editora. Cabe a ele zelar pela linha editorial, aprovar publicações e indicar pareceristas.</p>
-    <h3>Ética e integridade</h3>
-    <p>Pedimos originalidade e indicação correta das fontes. Plágio, autoplágio não declarado e conflitos de interesse ocultos levam à recusa ou à retirada da obra. O uso de ferramentas de inteligência artificial na escrita deve ser declarado pelos autores.</p>
-    <h3>ISBN e depósito legal</h3>
-    <p>Cada título recebe ISBN e é enviado ao depósito legal da Biblioteca Nacional.</p>
+    <summary><span data-en="Editorial policy">Política editorial</span></summary>
+    <h3><span data-en="Scope">Linha editorial</span></h3>
+    <p><span data-en="We publish essays and research in the humanities, law, and technology and society studies, as well as translations and edited volumes. We look for rigorous writing that speaks to readers beyond a specialist audience.">Publicamos livros de ensaio e de pesquisa nas humanidades, no direito e nos estudos sobre tecnologia e sociedade, além de traduções e obras coletivas. Interessam textos rigorosos, escritos para serem lidos também fora do círculo de especialistas.</span></p>
+    <h3><span data-en="Manuscript submissions">Envio de originais</span></h3>
+    <p><span data-en="We accept submissions year-round. See our">Recebemos originais em fluxo contínuo, pela página</span> <a href="#contato"><span data-en="Contact">Contato</span></a><span data-en=" page for details. We reply to every submission. Authors pay no review or publication fees.">. Respondemos a todos os envios. Não cobramos taxa de avaliação nem de publicação dos autores.</span></p>
+    <h3><span data-en="Review process">Avaliação</span></h3>
+    <p><span data-en="Our editors first assess whether the manuscript fits our list. Academic manuscripts that pass this stage undergo double-blind peer review by at least two independent experts in the field. The editorial board considers their reports and may request revisions before accepting a manuscript.">A editora faz uma primeira leitura para ver se o texto se encaixa na linha editorial. Os originais acadêmicos aprovados nessa etapa seguem para avaliação por pares, em sistema duplo-cego, com ao menos dois pareceristas externos de reconhecida competência na área. O conselho editorial decide com base nos pareceres e pode pedir ajustes antes de aprovar.</span></p>
+    <h3><span data-en="Editorial board">Conselho editorial</span></h3>
+    <p><span data-en="The board brings together researchers from several institutions. Most members are independent of the publisher. The board oversees editorial policy, approves books for publication and selects reviewers.">O conselho reúne pesquisadores de diferentes instituições, com maioria de membros externos à editora. Cabe a ele zelar pela linha editorial, aprovar publicações e indicar pareceristas.</span></p>
+    <h3><span data-en="Ethics and integrity">Ética e integridade</span></h3>
+    <p><span data-en="We require original work and accurate attribution. Plagiarism, undisclosed reuse of an author’s own work or undisclosed conflicts of interest can lead to rejection or withdrawal. Authors must disclose any use of artificial intelligence tools in writing.">Pedimos originalidade e indicação correta das fontes. Plágio, autoplágio não declarado e conflitos de interesse ocultos levam à recusa ou à retirada da obra. O uso de ferramentas de inteligência artificial na escrita deve ser declarado pelos autores.</span></p>
+    <h3><span data-en="ISBN and legal deposit">ISBN e depósito legal</span></h3>
+    <p><span data-en="We assign each title an ISBN and send a copy to the National Library of Brazil for legal deposit.">Cada título recebe ISBN e é enviado ao depósito legal da Biblioteca Nacional.</span></p>
   </details>
-  <details class="pol">
-    <summary>Política autoral</summary>
-    <p>O contrato de edição define os direitos que a Trem Editorial poderá exercer, os formatos, o prazo e a remuneração, quando prevista. Os autores são creditados em todos os formatos publicados.</p>
-    <p>Os autores devem indicar as fontes e obter as autorizações necessárias para usar textos, imagens e outros materiais de terceiros. Nas obras em acesso aberto, a licença Creative Commons aplicável é indicada em cada publicação.</p>
-  </details>
-  <p class="note">Texto provisório, para revisão.</p>
+
+  <p class="note"><span data-en="Draft under review.">Texto provisório, para revisão.</span></p>
 </div>
 <style>
 .pol{margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
@@ -189,9 +229,9 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
 <!-- LIVROS -->
 <section id="trem-novo" class="page" hidden>
 <div class="wrap sec">
-  <h2 class="t">Trem novo</h2>
+  <h2 class="t"><span data-en="New releases">Trem novo</span></h2>
   <div class="books" id="all-books"></div>
-  <p class="note">Catálogo de brincadeira, até a entrada dos livros de verdade.</p>
+  <p class="note"><span data-en="A playful sample catalogue while we get our first books ready.">Catálogo de brincadeira, até a entrada dos livros de verdade.</span></p>
 </div>
 <style>
 .nl{text-align:center;background:var(--orange);padding:28px 24px;margin:24px auto 40px}
@@ -203,11 +243,11 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
 .nl .msg{min-height:1.6em;margin-top:14px;color:var(--ink)}
 </style>
 <div class="text nl">
-  <p>Quando sai trem novo por aqui, a gente avisa. Lançamentos, livros em acesso aberto e notícias da editora, uma vez por mês, sem encher sua caixa de entrada.</p>
-  <form id="news-form">
-    <label for="email" style="position:absolute;left:-9999px">Seu e-mail</label>
+  <p><span data-en="Get a monthly email with new releases, open access books and news from Trem. Just one a month, we promise.">Quando sai trem novo por aqui, a gente avisa. Lançamentos, livros em acesso aberto e notícias da editora, uma vez por mês, sem encher sua caixa de entrada.</span></p>
+  <form id="news-form" novalidate>
+    <label for="email" style="position:absolute;left:-9999px"><span data-en="Your email">Seu e-mail</span></label>
     <input id="email" type="email" required placeholder="seu e-mail" autocomplete="email">
-    <button type="submit">Assinar</button>
+    <button type="submit"><span data-en="Subscribe">Assinar</span></button>
   </form>
   <p class="msg" id="news-msg" role="status"></p>
 </div>
@@ -216,36 +256,36 @@ nav a:hover,nav a[aria-current=page]{background:linear-gradient(transparent 22%,
 <!-- LOJA -->
 <section id="loja" class="page" hidden>
 <div class="text">
-  <h1>Loja</h1>
-  <p style="text-align:center">Os livros da Trem vão estar à venda nas principais livrarias e lojas on-line, e os de acesso aberto chegam de graça por e-mail. Os links de compra aparecem aqui junto com cada lançamento.</p>
-  <p class="note">Loja em montagem.</p>
+  <h1><span data-en="Shop">Loja</span></h1>
+  <p style="text-align:center"><span data-en="Our books will be available at major bookstores and online retailers. We’ll email open access editions free of charge and add purchase links here as each title comes out.">Os livros da Trem vão estar à venda nas principais livrarias e lojas on-line, e os de acesso aberto chegam de graça por e-mail. Os links de compra aparecem aqui junto com cada lançamento.</span></p>
+  <p class="note"><span data-en="Shop coming soon.">Loja em montagem.</span></p>
 </div>
 </section>
 
 <!-- CONTATO -->
 <section id="contato" class="page" hidden>
 <div class="text" style="text-align:center">
-  <h1>Contato</h1>
-  <p>Imprensa, livrarias, parcerias e dúvidas<br><b>contato@tremeditorial.com.br</b></p>
+  <h1><span data-en="Contact">Contato</span></h1>
+  <p><span data-en="Press, booksellers, partnerships and general enquiries">Imprensa, livrarias, parcerias e dúvidas</span><br><b>contato@tremeditorial.com.br</b></p>
   <p>Instagram <a href="https://www.instagram.com/tremeditorial"><b>@tremeditorial</b></a></p>
-  <p class="note">Endereços a criar com o domínio.</p>
+  <p class="note"><span data-en="Email addresses pending domain setup.">Endereços a criar com o domínio.</span></p>
 </div>
 <style>
 .submissions{border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
 .submissions h2{text-align:center}
 .steps{list-style:none;padding:0;margin:26px 0;display:grid;gap:18px}
 .steps li{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:start}
-.steps span{font:200 40px/1 Outfit,sans-serif;color:var(--ink)}
+.steps li>span{font:200 40px/1 Outfit,sans-serif;color:var(--ink)}
 </style>
 <div class="text submissions">
-  <h2>Envie seu original</h2>
-  <p>Recebemos propostas de livros de ensaio, pesquisa acadêmica adaptada para livro e traduções nas áreas da nossa linha editorial.</p>
+  <h2><span data-en="Submit a manuscript">Envie seu original</span></h2>
+  <p><span data-en="We welcome proposals for books of essays, academic research adapted for a general readership and translations within our editorial scope.">Recebemos propostas de livros de ensaio, pesquisa acadêmica adaptada para livro e traduções nas áreas da nossa linha editorial.</span></p>
   <ol class="steps">
-    <li><span>1</span><div><b>Prepare a proposta.</b> Título, resumo de até uma página, sumário, minibiografia e uma amostra de um ou dois capítulos.</div></li>
-    <li><span>2</span><div><b>Envie por e-mail.</b> Arquivos em PDF para <b>originais@tremeditorial.com.br</b>.</div></li>
-    <li><span>3</span><div><b>Avaliação.</b> A proposta passa pela equipe editorial e, se seguir adiante, por pareceristas. Respondemos a todas.</div></li>
+    <li><span>1</span><div><b><span data-en="Prepare your proposal.">Prepare a proposta.</span></b> <span data-en="Include a title, a synopsis of up to one page, a table of contents, a short biography and one or two sample chapters.">Título, resumo de até uma página, sumário, minibiografia e uma amostra de um ou dois capítulos.</span></div></li>
+    <li><span>2</span><div><b><span data-en="Email your proposal.">Envie por e-mail.</span></b> <span data-en="Send PDF files to">Arquivos em PDF para</span> <b>originais@tremeditorial.com.br</b>.</div></li>
+    <li><span>3</span><div><b><span data-en="Review.">Avaliação.</span></b> <span data-en="Our editors read each proposal and send shortlisted manuscripts to external reviewers. We reply to every submission.">A proposta passa pela equipe editorial e, se seguir adiante, por pareceristas. Respondemos a todas.</span></div></li>
   </ol>
-  <p class="note">Endereço de e-mail e prazos a confirmar.</p>
+  <p class="note"><span data-en="Email address and response times to be confirmed.">Endereço de e-mail e prazos a confirmar.</span></p>
 </div>
 </section>
 
@@ -260,17 +300,22 @@ footer .icons a{width:44px;height:44px;display:grid;place-items:center;color:var
   <div class="icons">
     <a href="https://www.instagram.com/tremeditorial" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
     <a href="#contato" aria-label="E-mail"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-  </div>
-  Trem Editorial © Todos os direitos reservados. Belo Horizonte / Brasil. 2026
+  </div><span data-en="Trem Editorial © All rights reserved. Belo Horizonte, Brazil. 2026">Trem Editorial © Todos os direitos reservados. Belo Horizonte / Brasil. 2026</span>
+  <details id="privacy">
+    <summary><span data-en="Privacy and Brazil’s LGPD">Privacidade e LGPD</span></summary>
+    <p data-en="When you choose a language or colour palette, this site saves your choice in your browser until you clear the site data. Trem Editorial uses no advertising or analytics cookies.">Quando você escolhe um idioma ou uma paleta, o site salva sua escolha no navegador até você limpar os dados do site. A Trem Editorial não usa cookies de publicidade ou de análise de audiência.</p>
+    <p data-en="GitHub Pages hosts this site and logs IP addresses for security. Your browser also sends your IP address to Google Fonts to load the typefaces. The newsletter form is inactive and does not send or save your email address.">O GitHub Pages hospeda o site e registra endereços IP para segurança. Para carregar as fontes, seu navegador também envia seu IP ao Google Fonts. O formulário de novidades está inativo e não envia nem armazena seu e-mail.</p>
+    <p><span data-en="Trem Editorial uses the information you email us to reply to enquiries and assess manuscripts. To ask about your data or request access, correction or deletion where applicable under Brazil’s General Data Protection Law (LGPD), reach us via">A Trem Editorial usa os dados que você envia por e-mail para responder a consultas e avaliar originais. Para tirar dúvidas ou solicitar acesso, correção ou exclusão de dados nas hipóteses previstas pela Lei Geral de Proteção de Dados (LGPD), fale conosco pelo canal de</span> <a href="#contato" data-en="Contact">Contato</a>.</p>
+  </details>
 </footer>
 
 <script>
 {
   const books=[
-    {t:"Visualizou e não respondeu",s:"ensaios sobre a arte de sumir sem avisar",a:"Yasmine Avila",tag:"Paradeiro incerto",c:"#ff862b",ink:"#0f0a52",band:"#24121c",col:"Coleção Ensaios"},
-    {t:"Só mais uma coisa",s:"volume 1 de 47",a:"Thiago Lima",tag:"Ainda falando",c:"#0f0a52",ink:"#ff862b",band:"#684924",col:"Coleção Ensaios"},
-    {t:"Isso tem agrotóxico?",s:"e outras perguntas feitas ao garçom",a:"Ghiulia Cabral",tag:"100% orgânico",c:"#684924",ink:"#fffaf2",band:"#ff862b",col:"Coleção Ensaios"},
-    {t:"Seu celular está ouvindo esta conversa",s:"manual de pânico algorítmico para o almoço de domingo",a:"Otávio Morato",fs:22,tag:"Modo avião",c:"#24121c",ink:"#fff",band:"#0f0a52",col:"Coleção Tecnologia e Sociedade"}
+    {t:"Visualizou e não respondeu",s:"ensaios sobre a arte de sumir sem avisar",a:"Yasmine Avila"},
+    {t:"Só mais uma coisa",s:"volume 1 de 47",a:"Thiago Lima"},
+    {t:"Isso tem agrotóxico?",s:"e outras perguntas feitas ao garçom",a:"Ghiulia Cabral"},
+    {t:"Seu celular está ouvindo esta conversa",s:"manual de pânico algorítmico para o almoço de domingo",a:"Otávio Morato",fs:22}
   ];
   const cols=[
     {n:"Ensaios",d:"Textos curtos e de leitura direta sobre questões do presente."},
@@ -278,11 +323,27 @@ footer .icons a{width:44px;height:44px;display:grid;place-items:center;color:var
     {n:"Acesso Aberto",d:"Livros digitais gratuitos, com edição impressa sob demanda."},
     {n:"Traduções",d:"Obras de referência ainda inéditas em português."}
   ];
-  const card=b=>`<a class="book" href="#trem-novo"><div class="cover" style="background:${b.c};color:${b.ink}"><span class="au">${b.a}</span><b style="font-size:${b.fs||26}px">${b.t}</b><i>${b.s}</i><em>trem</em></div><span>${b.t}</span><small>${b.a}</small></a>`;
-  document.getElementById('home-books').innerHTML=books.map(card).join('');
-  document.getElementById('all-books').innerHTML=books.map(card).join('');
-  document.getElementById('home-cols').innerHTML=cols.map(c=>`<a class="col" href="#trem-novo"><h3>${c.n}</h3><p>${c.d}</p></a>`).join('');
+  const card=b=>`<a class="book" href="#trem-novo"><div class="cover"><span class="au">${b.a}</span><b style="font-size:${b.fs||26}px">${b.t}</b><i>${b.s}</i><em>trem</em></div><span>${b.t}</span><small>${b.a}</small></a>`;
+  const englishBooks=[
+    {t:"Left on Read",s:"essays on the art of disappearing without a word"},
+    {t:"Just One More Thing",s:"volume 1 of 47"},
+    {t:"Does This Have Pesticides in It?",s:"and other questions for the waiter"},
+    {t:"Your Phone Is Listening to This Conversation",s:"a guide to algorithmic panic at Sunday lunch"}
+  ];
+  const englishSeries=[
+    {n:"Essays",d:"Short, accessible essays on the issues of our time."},
+    {n:"Technology and Society",d:"Research on technology, algorithms, law and democracy."},
+    {n:"Open Access",d:"Free ebooks with print editions on demand."},
+    {n:"Translations",d:"Landmark works appearing in Portuguese for the first time."}
+  ];
+  function renderBooks(en){
+    const catalog=en?books.map((b,i)=>({...b,...englishBooks[i]})):books;
+    const series=en?englishSeries:cols;
+  document.getElementById('home-books').innerHTML=catalog.map(card).join('');
+  document.getElementById('all-books').innerHTML=catalog.map(card).join('');
+  document.getElementById('home-cols').innerHTML=series.map(c=>`<a class="col" href="#trem-novo"><h3>${c.n}</h3><p>${c.d}</p></a>`).join('');
 
+  }
   const track=document.getElementById('slides');
   const slides=[...track.children];
   const dots=document.getElementById('dots');
@@ -290,7 +351,7 @@ footer .icons a{width:44px;height:44px;display:grid;place-items:center;color:var
   const db=[...dots.children];
   let cur=0;
   const go=i=>{cur=(i+slides.length)%slides.length;track.scrollTo({left:slides[cur].offsetLeft-track.offsetLeft,behavior:'smooth'})};
-  const mark=()=>{cur=Math.round(track.scrollLeft/track.clientWidth);track.parentElement.style.setProperty('--controls',cur===0?'var(--plum)':'var(--paper)');db.forEach((d,j)=>d.setAttribute('aria-current',j===cur))};
+  const mark=()=>{if(!track.clientWidth)return;cur=Math.round(track.scrollLeft/track.clientWidth);track.parentElement.style.setProperty('--controls',cur!==2?'var(--plum)':'var(--paper)');db.forEach((d,j)=>d.setAttribute('aria-current',j===cur))};
   track.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
   db.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
   document.getElementById('prev').addEventListener('click',()=>go(cur-1));
@@ -312,10 +373,53 @@ footer .icons a{width:44px;height:44px;display:grid;place-items:center;color:var
   };
   addEventListener('hashchange',show);show();
 
-  document.getElementById('news-form').addEventListener('submit',e=>{
-    e.preventDefault();
-    document.getElementById('news-msg').textContent='O aviso de trem novo ainda não está ativo. Escreva para contato@tremeditorial.com.br para entrar na lista.';
-  });
+  const root=document.documentElement;
+  const themes=[...document.querySelectorAll('.prefs [data-theme]')];
+  const langs=[...document.querySelectorAll('.prefs [lang]')];
+  function read(key){try{return localStorage.getItem('trem.'+key)}catch{return null}}
+  function save(key,value){try{localStorage.setItem('trem.'+key,value)}catch{}}
+  function palette(id){
+    root.dataset.theme=id;
+    themes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===id));
+    const hex=getComputedStyle(root).getPropertyValue('--ink').trim();
+    const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255);
+    document.querySelector('feColorMatrix').setAttribute('values',
+      [0,0,0,0,r,0,0,0,0,g,0,0,0,0,b,0,0,0,1,0].join(' '));
+  }
+  const copy=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent]);
+  const labels={Paleta:'Colour palette',Idioma:'Language','Trem Editorial, início':'Trem Editorial, home',Principal:'Main',Destaques:'Highlights','Destaque anterior':'Previous highlight','Próximo destaque':'Next highlight','E-mail':'Email'};
+  const labelled=[...document.querySelectorAll('[aria-label]')].map(el=>[el,el.getAttribute('aria-label')]);
+  const names=themes.map(b=>b.title);
+  const description=document.querySelector('meta[name=description]');
+  const original=description.content;
+  const msg=document.getElementById('news-msg');
+  function notice(){
+    const email=document.getElementById('email');
+    if(!email.validity.valid){
+      msg.textContent=root.lang==='en'?'Enter a valid email address.':'Digite um endereço de e-mail válido.';
+      email.focus();
+      return;
+    }
+    msg.textContent=root.lang==='en'?'The newsletter is not live yet. Email contato@tremeditorial.com.br to join the list.':'O aviso de trem novo ainda não está ativo. Escreva para contato@tremeditorial.com.br para entrar na lista.';
+  }
+  function language(lang){
+    root.lang=lang;
+    const en=lang==='en';
+    description.content=en?'Trem Editorial is an independent Brazilian publisher of essays and critical thought, including open access books.':original;
+    langs.forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
+    copy.forEach(([el,pt])=>el.textContent=en?el.dataset.en:pt);
+    labelled.forEach(([el,pt])=>el.setAttribute('aria-label',en?(labels[pt]||pt.replace('Destaque ','Highlight ')):pt));
+    themes.forEach((b,i)=>b.title=en?['Apricot','Blue','Forest','Rose','Lavender'][i]:names[i]);
+    document.getElementById('email').placeholder=en?'your email':'seu e-mail';
+    if(msg.textContent && document.getElementById('email').validity.valid)notice();else msg.textContent='';
+    renderBooks(en);
+  }
+  themes.forEach(b=>b.onclick=()=>{palette(b.dataset.theme);save('theme',b.dataset.theme)});
+  langs.forEach(b=>b.onclick=()=>{language(b.lang);save('lang',b.lang)});
+  palette(themes.find(b=>b.dataset.theme===read('theme'))?.dataset.theme||'0');
+  language(read('lang')==='en'?'en':'pt-BR');
+  document.getElementById('email').addEventListener('input',()=>{msg.textContent=''});
+  document.getElementById('news-form').addEventListener('submit',e=>{e.preventDefault();notice()});
 }
 </script>
 </body>
